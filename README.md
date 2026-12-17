@@ -40,24 +40,6 @@ Aplikasi ini punya satu alur utama: user registrasi, login, mengajukan pinjaman,
 - Back office, termasuk persetujuan pinjaman secara manual.
 
 ## High Level Design (Task no 1)
-
-## Screen Flow (Task no 2)
-
-## ERD
-1. Conceptual
-2. Logical
-
-## Endpoint (API List) (Task no 3)
-1. Endpoint List
-2. Error Code
-3. Example of Request and Response
-4. Flow /POST Loans
-5. Sequence Diagrams Registrasi
-6. Sequence Diagrams Login
-7. Sequence Diagram Pengajuan Pinjaman
-8. Sequence Diagram Pembayaran Cicilan
-
-## High Level Design (Task no 1)
 1. [High Level Design](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/1%20HLD.png)
 
 ## Screen Flow (Task no 2)
