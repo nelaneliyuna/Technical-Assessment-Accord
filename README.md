@@ -57,4 +57,45 @@ Aplikasi ini punya satu alur utama: user registrasi, login, mengajukan pinjaman,
 7. Sequence Diagram Pengajuan Pinjaman
 8. Sequence Diagram Pembayaran Cicilan
 
-##
+## High Level Design (Task no 1)
+1. [High Level Design](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/1%20HLD.png)
+
+## Screen Flow (Task no 2)
+1. [Overview](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20Screen%20Flow%20-%20Overview.png)
+2. [Registrasi](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20Screen%20Flow%20-%20Registrasi.png)
+3. [Login dan Hasil Cek KTP](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20Screen%20Flow%20-%20Login%20dan%20Hasil%20Cek%20KTP.png)
+4. [Pengajuan Pinjaman](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20Screen%20Flow%20-%20Pengajuan%20Pinjaman.png)
+5. [Pembayaran Cicilan](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20Screen%20Flow%20-%20Pembayaran%20Cicilan.png)
+
+## ERD
+1. [Conceptual](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20ERD%20Conceptual.png)
+2. [Logical](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/2%20ERD%20Logical.png)
+
+## Endpoint (API List) (Task no 3)
+1. [Endpoint List](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Daftar%20Endpoint.png)
+2. [Error Code](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Daftar%20Endpoint%20-%20Error%20Code.png)
+3. [Example of Request and Response](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Daftar%20Endpoint%20-%20Request%20%26%20Response.png)
+4. [Flow POST /loans](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Flow%20POST%20%3Aloans.png)
+5. [Sequence Diagram Registrasi](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Sequence%20Diagram%20-%20Registrasi.png)
+6. [Sequence Diagram Login](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Sequence%20Diagram%20-%20Login.png)
+7. [Sequence Diagram Pengajuan Pinjaman](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Sequence%20Diagram%20-%20Pengajuan%20Pinjaman.png)
+8. [Sequence Diagram Pembayaran Cicilan](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/3%20Sequence%20Diagram%20-%20Pembayaran%20Cicilan.png)
+
+## Screen Behavior (Task no 4)
+1. [Registrasi dan Login](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/4%20Screen%20Behavior%20-%20Registrasi%20dan%20Login.png)
+2. [Home sampai Pelunasan](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/4%20Screen%20Behavior%20-%20Home%20sampai%20Pelunasan.png)
+3. [Kondisi Home](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/4%20Screen%20Behavior%20-%20Kondisi%20Home.png)
+4. [Kondisi Lain](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/4%20Screen%20Behavior%20-%20Kondisi%20Lain.png)
+5. [Perilaku Umum](https://github.com/nelaneliyuna/Technical-Assessment-Accord/blob/main/4%20Screen%20Behavior%20-%20Perilaku%20Umum.png)
+
+## Kecocokan dengan User Story
+
+| User story | Layar | API |
+| --- | --- | --- |
+| Registrasi dengan data diri, email, nomor telepon, foto, dan KTP | S3, S4, S5 | `/auth/register`, `/auth/verify-otp` |
+| Login dengan password atau biometric | S2 | `/auth/login`, `/auth/biometric/login` |
+| Melihat sisa hutang dan tagihan bulanan | S6, S10, S11 | `/dashboard`, `/loans/{id}/instalments` |
+| Meminjam maksimal Rp12.000.000 dengan tenor maksimal 1 tahun | S7, S8 | `/loans/simulation`, `/loans` |
+| Pengajuan diterima atau ditolak | S9 | `/loans/{id}` |
+| Notifikasi email dan nomor telepon jika diterima | - | Dikirim oleh Modul Notifikasi |
+| Tidak bisa meminjam jika masih diproses atau belum lunas | S6 | `/loans` membalas error 409 |
